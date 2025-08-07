@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Tetris Mobile</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#23262F">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    @font-face {
+      font-family: system-ui;
+      src: local(".SFNSText"), local(".SF NS Text"), local("Segoe UI"), local("Roboto"), local("Ubuntu"), local("Cantarell");
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Tetris Mobile</h1>
+      <div class="stats">
+        <div>Score: <span id="score">0</span></div>
+        <div>Lines: <span id="lines">0</span></div>
+        <div>Level: <span id="level">1</span></div>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="board" width="240" height="480" aria-label="Tetris game canvas"></canvas>
+      <div class="side">
+        <div class="next">
+          <h2>Next</h2>
+          <canvas id="next" width="96" height="96"></canvas>
+        </div>
+        <div class="controls">
+          <button id="btn-pause" aria-label="Pause">⏸ Pause</button>
+          <button id="btn-restart" aria-label="Restart">🔄 Restart</button>
+          <button id="btn-audio" aria-label="Toggle music">🔊 Music</button>
+        </div>
+        <div class="help">
+          <p><strong>Keys:</strong> ← → move, ↑ rotate, ↓ soft drop, space hard drop, P pause, M mute.</p>
+          <p>Tap controls for mobile below.</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="touch">
+      <button id="left">←</button>
+      <button id="rotate">↻</button>
+      <button id="right">→</button>
+      <button id="soft">↓</button>
+      <button id="hard">⤓</button>
+    </div>
+
+    <footer>
+      <small>Installable PWA · Works offline after first load</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
